@@ -14,6 +14,7 @@ const seatingRoutes = require('./src/routes/seating');
 const announcementRoutes = require('./src/routes/announcements');
 const paymentQrRoutes = require('./src/routes/paymentQr');
 const mediaRoutes = require('./src/routes/media');
+const ledgerRoutes = require('./src/routes/ledger');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -42,6 +43,7 @@ app.use('/api/weddings', seatingRoutes);
 app.use('/api/weddings', announcementRoutes);
 app.use('/api/weddings', paymentQrRoutes);
 app.use('/api/weddings', mediaRoutes);
+app.use('/api/weddings', ledgerRoutes);
 
 // ==================== Error Handler ====================
 app.use((err, req, res, next) => {

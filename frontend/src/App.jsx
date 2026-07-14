@@ -17,6 +17,8 @@ import SeatingChart from './pages/dashboard/SeatingChart';
 import AnnouncementBoard from './pages/dashboard/AnnouncementBoard';
 import MediaGallery from './pages/dashboard/MediaGallery';
 import PaymentSetup from './pages/dashboard/PaymentSetup';
+import RegistrationDesk from './pages/dashboard/RegistrationDesk';
+import FinancialLedger from './pages/dashboard/FinancialLedger';
 
 // Guest Portal Pages
 import GuestPortal from './pages/guest/GuestPortal';
@@ -56,6 +58,8 @@ function App() {
           <Route path="announcements" element={<AnnouncementBoard />} />
           <Route path="media" element={<MediaGallery />} />
           <Route path="payments" element={<PaymentSetup />} />
+          <Route path="registration-desk" element={<RegistrationDesk />} />
+          <Route path="ledger" element={<FinancialLedger />} />
         </Route>
 
         {/* Default Redirect */}

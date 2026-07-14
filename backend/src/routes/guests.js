@@ -83,6 +83,30 @@ router.post('/:weddingId/guests/:id/events', authenticate, (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+// PATCH /api/weddings/:weddingId/guests/:id/checkin
+router.patch('/:weddingId/guests/:id/checkin', authenticate, (req, res, next) => {
+  try {
+    const guestId = Number(req.params.id);
+    const { tableNumber } = req.body; // Optional table assignment during check-in
+
+    let query = 'UPDATE guests SET checked_in_at = datetime("now")';
+    const params = [];
+
+    if (tableNumber !== undefined) {
+      query += ', table_number = ?';
+      params.push(tableNumber);
+    }
+    
+    query += ' WHERE id = ?';
+    params.push(guestId);
+
+    execute(query, params);
+    
+    const guest = queryOne('SELECT * FROM guests WHERE id = ?', [guestId]);
+    res.json(formatGuest(guest));
+  } catch (err) { next(err); }
+});
+
 function formatGuest(row) {
   if (!row) return null;
   return {
@@ -97,6 +121,7 @@ function formatGuest(row) {
     tableNumber: row.table_number,
     plusOneAllowed: !!row.plus_one_allowed,
     notes: row.notes,
+    checkedInAt: row.checked_in_at,
     createdAt: row.created_at,
   };
 }

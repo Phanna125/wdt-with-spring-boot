@@ -3,8 +3,10 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Heart, Home, Users, Calendar, DollarSign, LayoutGrid, Megaphone,
-  Image, CreditCard, LogOut, Menu, X, ChevronDown, Plus, Settings, MessageSquare
+  Image, CreditCard, LogOut, Menu, X, ChevronDown, Plus, Settings, MessageSquare,
+  ClipboardCheck, BookOpenText
 } from 'lucide-react';
+
 import { useAuthStore, useWeddingStore } from '../../store/useStore';
 
 const navItems = [
@@ -14,6 +16,8 @@ const navItems = [
   { path: '/dashboard/events', icon: Calendar, label: 'Events' },
   { path: '/dashboard/budget', icon: DollarSign, label: 'Budget' },
   { path: '/dashboard/seating', icon: LayoutGrid, label: 'Seating' },
+  { path: '/dashboard/registration-desk', icon: ClipboardCheck, label: 'Registration Desk' },
+  { path: '/dashboard/ledger', icon: BookOpenText, label: 'Financial Ledger' },
   { path: '/dashboard/announcements', icon: Megaphone, label: 'Announcements' },
   { path: '/dashboard/media', icon: Image, label: 'Media' },
   { path: '/dashboard/payments', icon: CreditCard, label: 'Payments' },

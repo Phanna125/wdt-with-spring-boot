@@ -114,16 +114,16 @@ export default function SeatingChart() {
                 <X size={12} />
               </button>
 
-              {/* Guest names */}
-              {tableGuests.length > 0 && (
+              {/* Guest names (Only show checked-in guests OR VIP table) */}
+              {tableGuests.filter(g => g.checkedInAt || table.tableName.includes('VIP')).length > 0 && (
                 <div style={{ marginTop: '4px', maxWidth: '140px' }}>
-                  {tableGuests.slice(0, 3).map((g) => (
+                  {tableGuests.filter(g => g.checkedInAt || table.tableName.includes('VIP')).slice(0, 3).map((g) => (
                     <div key={g.id} style={{ fontSize: '0.625rem', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {g.fullName}
+                      {g.fullName} {g.checkedInAt ? '(In)' : ''}
                     </div>
                   ))}
-                  {tableGuests.length > 3 && (
-                    <div style={{ fontSize: '0.625rem', color: 'var(--accent)' }}>+{tableGuests.length - 3} more</div>
+                  {tableGuests.filter(g => g.checkedInAt || table.tableName.includes('VIP')).length > 3 && (
+                    <div style={{ fontSize: '0.625rem', color: 'var(--accent)' }}>+{tableGuests.filter(g => g.checkedInAt || table.tableName.includes('VIP')).length - 3} more</div>
                   )}
                 </div>
               )}
@@ -191,9 +191,13 @@ function TableFormModal({ onSave, onClose }) {
           <div className="form-group"><label className="form-label">Table Name</label>
             <input className="form-input" required placeholder="Table 1, VIP Table..." value={form.tableName}
               onChange={(e) => setForm({ ...form, tableName: e.target.value })} /></div>
-          <div className="form-group"><label className="form-label">Capacity</label>
-            <input className="form-input" type="number" min="1" max="50" value={form.capacity}
-              onChange={(e) => setForm({ ...form, capacity: parseInt(e.target.value) || 10 })} /></div>
+          <div className="form-group"><label className="form-label">Capacity Configuration</label>
+            <select className="form-input" value={form.capacity} onChange={(e) => setForm({ ...form, capacity: parseInt(e.target.value) })}>
+              <option value={10}>10 Seats (Standard)</option>
+              <option value={8}>8 Seats (Coastal/Sihanoukville)</option>
+              <option value={12}>12 Seats (VIP Override)</option>
+            </select>
+          </div>
           <div className="form-group"><label className="form-label">Shape</label>
             <select className="form-input" value={form.shape} onChange={(e) => setForm({ ...form, shape: e.target.value })}>
               {SHAPES.map((s) => <option key={s} value={s}>{s}</option>)}

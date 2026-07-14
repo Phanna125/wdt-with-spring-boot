@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS guests (
     table_number TEXT,
     plus_one_allowed INTEGER DEFAULT 0,
     notes TEXT,
+    checked_in_at TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     FOREIGN KEY (wedding_id) REFERENCES weddings(id) ON DELETE CASCADE
 );
@@ -173,4 +174,17 @@ CREATE TABLE IF NOT EXISTS payment_qr_codes (
     is_primary INTEGER DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     FOREIGN KEY (wedding_id) REFERENCES weddings(id) ON DELETE CASCADE
+);
+
+-- Cash Ledger for Financial Reciprocity
+CREATE TABLE IF NOT EXISTS cash_ledger (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    wedding_id INTEGER NOT NULL,
+    guest_id INTEGER,
+    guest_name TEXT,
+    amount REAL NOT NULL,
+    gift_type TEXT NOT NULL DEFAULT 'ENVELOPE',
+    recorded_at TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (wedding_id) REFERENCES weddings(id) ON DELETE CASCADE,
+    FOREIGN KEY (guest_id) REFERENCES guests(id) ON DELETE SET NULL
 );
